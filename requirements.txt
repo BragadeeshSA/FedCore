@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+torch
+# feeder check
+pandapower
+# contract tests
+web3
+eth-tester
+py-evm

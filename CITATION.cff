@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "FedCore: code and results for fair and stable settlement in energy communities"
+type: software
+version: "1.0.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/BragadeeshSA/FedCore"
+authors:
+  - family-names: "Srinivasan Ananthanarayanan"
+    given-names: "Bragadeesh"
+    email: "sa_bragadeesh@yahoo.co.in"
+    affiliation: "Dr. APJ Abdul Kalam School of Engineering, Garden City University, Bengaluru, India"
+  - family-names: "Chandrasekaran"
+    given-names: "Jayakumar"
+    affiliation: "Dr. APJ Abdul Kalam School of Engineering, Garden City University, Bengaluru, India"
+  - family-names: "Madhawa"
+    given-names: "Surendar"
+    affiliation: "Dr. APJ Abdul Kalam School of Engineering, Garden City University, Bengaluru, India"
