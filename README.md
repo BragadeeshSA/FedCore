@@ -6,6 +6,8 @@ FedCore divides the electricity cost of a community of homes in two stages. One 
 
 ![Daily cycle of FedCore](paper/figures/arch.png)
 
+A step-by-step description of the study, and of the code behind each step, is in [PROJECT_FLOW.md](PROJECT_FLOW.md).
+
 ## Quick start
 
 ```
@@ -48,8 +50,9 @@ An exact search over all groups on 140 community-days found none that gains by l
 | `code/wind_tariff.py` | Recomputes the regulator's wind and solar tariffs |
 | `code/chain/` | Solidity contract, compiled build, tests and their results |
 | `code/results/` | Stored results of all runs (Python pickles; open them only from a copy you trust) |
-| `code/make_tables.py`, `make_figures.py` | Every result number, table and figure of the paper |
-| `paper/` | The generated numbers, tables and figures |
+| `code/make_tables.py`, `make_figures.py` | The result numbers, tables and figures of the paper. The comparison with published studies (`paper/tab_comp.tex`) was compiled by hand |
+| `paper/` | The numbers, tables and figures |
+| `PROJECT_FLOW.md` | The aim of the project, the steps of the study, the findings and the limits |
 
 ## Data
 
