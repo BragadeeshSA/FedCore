@@ -43,6 +43,7 @@ An exact search over all groups on 140 community-days found none that gains by l
 | `code/ausgrid_tests.py`, `ausgrid_price_tests.py` | Robustness, community size, penalty, equipment, feeder and timing tests |
 | `code/device_tests.py` | Battery model against the metered StoreNet batteries, and the saving that remains with offline homes and weaker batteries |
 | `code/node_test.py` | Runs each StoreNet home as its own program that exchanges messages with the operator on one computer, and compares the result with the simulator (software test, no physical devices) |
+| `code/uddin_setup.py` | FedCore in the case described by Uddin et al. (arXiv:2612.25925): 20 Ausgrid homes, New South Wales tariff, no external plant, twelve random draws. The paper uses the case with controlled load included |
 | `code/extra_forecasters.py` | Ridge regression, gradient boosting, LSTM, FedPer and the centralised network with fine-tuning |
 | `code/wind_tariff.py` | Recomputes the regulator's wind and solar tariffs |
 | `code/chain/` | Solidity contract, compiled build, tests and their results |
@@ -70,6 +71,7 @@ python extra_forecasters.py $(seq 6001 6004) $(seq 7401 7412) $(seq 5401 5420)
 for m in cap cap2 tp supplier game; do python run_experiments.py $m; done
 python ausgrid_tests.py
 python device_tests.py faults && python device_tests.py summary
+python uddin_setup.py
 python make_tables.py && python make_figures.py
 ```
 
