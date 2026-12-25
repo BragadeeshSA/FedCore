@@ -65,6 +65,8 @@ def _net(x,n,m):
         z=x[ng:ng+3*T*m["nb"]].reshape(-1,3,T); q[m["B"]]+=z[:,0]-z[:,1]; dis[m["B"]]=z[:,1].sum(1)
     for J,o,w,W in m["devs"]:
         if len(J): q[np.ix_(J,W)]+=x[o:o+w*len(J)].reshape(-1,w)
+    m["bat"]=np.zeros_like(n)
+    if m["nb"]: m["bat"][m["B"]]=z[:,0]-z[:,1]
     return q,dis
 def solve(n,dv,tf,ipp=True,refine=False):
     """n: N x 24 net inflexible load forecast. Returns dispatch, prices and the dual-price allocation phi."""
@@ -74,7 +76,7 @@ def solve(n,dv,tf,ipp=True,refine=False):
     q,dis=_net(r.x,n,m); lam=r.eqlin.marginals[:T]; mu=r.ineqlin.marginals[:T]; nu=r.ineqlin.marginals[T:2*T]
     fx=tf.fix if ipp else 0.; phi=q@lam+tf.deg*dis+(mu@tf.A if ipp else 0)+dv["kf"]*nu.sum()+fx
     g,h,o,e=r.x[:4*T].reshape(4,T)
-    out=dict(cost=r.fun+len(n)*fx,kA=len(n)*tf.A*(1. if ipp else 0.),F=dv["kf"].sum(),q=q,dis=dis,lam=lam,mu=mu,nu=nu,phi=phi,g=g,h=h,o=o,e=e)
+    out=dict(cost=r.fun+len(n)*fx,kA=len(n)*tf.A*(1. if ipp else 0.),F=dv["kf"].sum(),q=q,dis=dis,lam=lam,mu=mu,nu=nu,phi=phi,g=g,h=h,o=o,e=e,bat=m["bat"])
     if refine:     # lexicographic step: among cost-optimal dispatches take the one with the smallest import and export peak
         nv=len(c); I=np.eye(T); pad=np.zeros((T,nv-4*T)); Z=np.zeros((T,T)); one=np.ones((T,1)); zo=np.zeros((T,1))
         X=sp.vstack([sp.hstack([Au,sp.csr_matrix((Au.shape[0],2))]),sp.csr_matrix(np.r_[c,0,0][None]),
@@ -82,7 +84,7 @@ def solve(n,dv,tf,ipp=True,refine=False):
         r2=linprog(np.r_[np.zeros(nv),1,1],X,np.r_[bu,r.fun+1e-7*abs(r.fun)+1e-7,np.zeros(2*T)],sp.hstack([Ae,sp.csr_matrix((Ae.shape[0],2))]).tocsr(),be,
             bounds=np.c_[np.zeros(nv+2),np.r_[ub,np.inf,np.inf]],method="highs")
         if r2.status==0:
-            out["q"],out["dis"]=_net(r2.x,n,m); out["g"],out["h"],out["o"],out["e"]=r2.x[:4*T].reshape(4,T)
+            out["q"],out["dis"]=_net(r2.x,n,m); out["bat"]=m["bat"]; out["g"],out["h"],out["o"],out["e"]=r2.x[:4*T].reshape(4,T)
     return out
 def alone(n,dv,tf,ipp=True,surcharge=True):
     tf2=tf

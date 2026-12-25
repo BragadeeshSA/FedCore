@@ -154,3 +154,7 @@ D=lambda fn:" & ".join(fn(K,q) for K in "SAI" for q in "dps")
 rows=[("Homes worse off than alone on equal terms$^{b}$ (\\%)",lambda K,q:f(lo[(K,q,"own")][0])),("Homes worse off than retail customers$^{c}$ (\\%)",lambda K,q:f(lo[(K,q,"ret")][0])),("\\quad smallest mean saving (\\rupee/day)",lambda K,q:f(lo[(K,q,"ret")][1],2)),("Groups better off leaving, both stages (\\%)",lambda K,q:V["grp"+q+K])]
 assert max(lo[k][0] for k in lo if k[2]=="own")==0
 open("../paper/tab_rules.tex","w").write("\n".join(l+" & "+D(a)+r" \\" for l,a in rows))
+import json
+DV=json.load(open("results/device_tests.json"))["saving_percent"]
+RW=dict(plan="All devices work as planned",off10=r"10\,\% of homes offline",off20=r"20\,\% of homes offline",off30=r"30\,\% of homes offline",aged="Weaker batteries",low=r"10\,\% offline and weaker batteries")
+open("../paper/tab_dev.tex","w").write("\n".join(l+" & "+" & ".join("%.1f"%DV[d][k] for d in("StoreNet","Ausgrid","IIT Bombay"))+r" \\" for k,l in RW.items()))

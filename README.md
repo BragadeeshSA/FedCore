@@ -41,6 +41,8 @@ An exact search over all groups on 140 community-days found none that gains by l
 | `code/game.py` | Worst group by integer programming, exact nucleolus and Shapley value |
 | `code/run_experiments.py` | All main runs, and the monthly banking rule of the Karnataka regulator |
 | `code/ausgrid_tests.py`, `ausgrid_price_tests.py` | Robustness, community size, penalty, equipment, feeder and timing tests |
+| `code/device_tests.py` | Battery model against the metered StoreNet batteries, and the saving that remains with offline homes and weaker batteries |
+| `code/node_test.py` | Runs each StoreNet home as its own program that exchanges messages with the operator on one computer, and compares the result with the simulator (software test, no physical devices) |
 | `code/extra_forecasters.py` | Ridge regression, gradient boosting, LSTM, FedPer and the centralised network with fine-tuning |
 | `code/wind_tariff.py` | Recomputes the regulator's wind and solar tariffs |
 | `code/chain/` | Solidity contract, compiled build, tests and their results |
@@ -67,6 +69,7 @@ python make_forecasts.py
 python extra_forecasters.py $(seq 6001 6004) $(seq 7401 7412) $(seq 5401 5420)
 for m in cap cap2 tp supplier game; do python run_experiments.py $m; done
 python ausgrid_tests.py
+python device_tests.py faults && python device_tests.py summary
 python make_tables.py && python make_figures.py
 ```
 
